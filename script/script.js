@@ -90,7 +90,7 @@ fermer.addEventListener("click", function() {
     modal.classList.add("cache");
 });
 
-// Fermer en cliquant en dehors
+// Fermer en cliquant en dehors de la croix 
 modal.addEventListener("click", function(e) {
     if (e.target === modal) {
         modal.classList.add("cache");
