@@ -4,7 +4,7 @@ Une application web interactive de catalogue de films, développée en HTML, CSS
 
 ## 📸 Aperçu
 
-![Cinéphile JS](images/screenshot.png)
+![Cinéphile JS](image/screenshot.png)
 
 
 ## 📋 Description
