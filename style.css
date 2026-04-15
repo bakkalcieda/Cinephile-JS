@@ -33,6 +33,7 @@ button {
     padding: 10px 20px;
     cursor: pointer;
     font-size: 1rem;
+    border: none;
 }
 
 button:hover {
@@ -45,6 +46,7 @@ button:hover {
     gap: 15px;
     justify-content: center;
 }
+
 .film {
     background-color: #1414;
     border-radius: 8px;
@@ -54,6 +56,12 @@ button:hover {
     font-size: 1rem;
     overflow: hidden;
     position: relative;
+    transition: transform 0.2 ease;
+    cursor: pointer;
+}
+
+.film:hover {
+    transform: scale(1.05);
 }
 
 .film img {
@@ -77,4 +85,52 @@ button:hover {
 
 .cache {
     display: none;
+}
+
+#modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+#modal.cache {
+    display: none;
+}
+#modal-contenu {
+    background-color: #2a2a2a;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    width: 300px;
+}
+
+#modal-contenu img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+#modal-titre {
+    color: white;
+    margin-top: 15px;
+    font-size: 1.2rem;
+}
+
+#fermer {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+#fermer:hover {
+    color: #e50000;
 }

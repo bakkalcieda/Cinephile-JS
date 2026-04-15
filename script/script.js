@@ -1,3 +1,9 @@
+const app = document.getElementById("app");
+const boutons = document.getElementById("boutons");
+const modal = document.getElementById("modal");
+const modalImg = document.getElementById("modal-img");
+const modalTitre = document.getElementById("modal-titre");
+const fermer = document.getElementById("fermer");
 const filmsAction = [
     { titre: "Mad Max: Fury Road", image: "images/madmax.webp"},
     { titre:"Die Hard", image:"images/diehard.jpg"},
@@ -63,6 +69,13 @@ function afficherFilms(tableau, genre) {
         // J'ajoute l'image et le titre dans la div
         div.appendChild(img);
         div.appendChild(titre);
+
+        // Clic sur le film = ouvre la modal
+        div.addEventListener("click", function() {
+            modalImg.src = tableau[i].image;
+            modalTitre.textContent = tableau[i].titre;
+            modal.classList.remove("cache");
+        });
         
         app.appendChild(div);
     }
@@ -71,6 +84,18 @@ afficherFilms(filmsAction, "Action");
 afficherFilms(filmsComedie, "Comedie");
 afficherFilms(filmsAnimation, "Animation");
 afficherFilms(filmsScienceFiction, "ScienceFiction");
+
+// Fermer avec la croix
+fermer.addEventListener("click", function() {
+    modal.classList.add("cache");
+});
+
+// Fermer en cliquant en dehors
+modal.addEventListener("click", function(e) {
+    if (e.target === modal) {
+        modal.classList.add("cache");
+    }
+});
 
 boutons.addEventListener("click", function(e) {
     const genreChoisi = e.target.dataset.genre;
@@ -87,11 +112,12 @@ boutons.addEventListener("click", function(e) {
     }
 });
 
-// // Je récup la div qui va contenir tt les films  //
+// //Je récup la div qui va contenir tt les films  //
 // const app = document.getElementById("app");
 // //Je recup la div qui contient les boutons//
 // const boutons = document.getElementById("boutons");
 // // je declare les 4 tableaux de film par genre //
+
 // //Japplique ma fonction par genre - coreespond au data genre du html 
 // afficherFilms(filmsAction, "Action");
 // afficherFilms(filmsComedie, "Comedie");
@@ -101,6 +127,55 @@ boutons.addEventListener("click", function(e) {
 // boutons.addEventListener("click",function(e) {
 //     const genreChoisi = e.target.dataset.genre;
 //     const tousLesFilms = document.querySelectorAll(".film");
+
+//     const filmsAction = [
+//   "Mad Max: Fury Road",
+//   "Die Hard",
+//   "John Wick",
+//   "Gladiator",
+//   "The Dark Knight",
+//   "Mission: Impossible",
+//   "Casino Royale",
+//   "Terminator 2",
+//   "Speed",
+//   "The Avengers"
+// ];
+// const filmsComedie = [
+//   "The Mask",
+//   "Superbad",
+//   "Le Diner de cons",
+//   "Intouchables",
+//   "Camping",
+//   "Ace Ventura",
+//   "Maman, j'ai rate l'avion",
+//   "Bruce Almighty",
+//   "Les Tuche",
+//   "Babysitting"
+// ];
+// const filmsAnimation = [
+//   "Toy Story",
+//   "Le Roi Lion",
+//   "Shrek",
+//   "Vice-Versa",
+//   "Frozen",
+//   "Cars",
+//   "Ratatouille",
+//   "Kung Fu Panda",
+//   "Moi, moche et mechant",
+//   "Le Monde de Nemo"
+// ];
+// const filmsScienceFiction = [
+//   "Interstellar",
+//   "Inception",
+//   "Avatar",
+//   "Matrix",
+//   "Star Wars",
+//   "Jurassic Park",
+//   "Blade Runner",
+//   "E.T.",
+//   "Ready Player One",
+//   "The Martian"
+// ];
     
 //     //parcourir tt les films avec for et non foreach :/
 //     for (let i = 0; i < tousLesFilms.length;i ++) {
